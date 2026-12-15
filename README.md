@@ -20,7 +20,6 @@
 - **氛围与彩蛋**：入口弹窗（点「反对」按钮会逃跑）、全局背景音乐、打字机语录、按东京时间计算的生日倒计时、樱花飘落、点击花瓣粒子、QQ 号一键复制、B 站与小红书入口。
 - **响应式与无障碍**：适配桌面与手机尺寸；支持键盘操作、`prefers-reduced-motion` 减少动效、ARIA 状态提示与跳转主内容链接。
 
-> 主页的「MyGO 大富翁」目前为筹备中的预告页；仓库内另附开发中的独立版本 [MyGO!!!!!大富翁_v3.html](MyGO!!!!!大富翁_v3.html)，可单独打开查看。
 
 ## 技术栈
 
@@ -52,12 +51,6 @@
 ├─ live2d/
 │  ├─ anon/                      # 爱音模型、纹理、动作与表情
 │  └─ soyo/                      # 素世模型、纹理、动作与表情
-├─ tools/
-│  └─ optimize-assets.py         # 可选的资源维护脚本
-├─ MyGO!!!!!大富翁_v3.html        # 独立的大富翁页面（开发中）
-├─ 爱素角色介绍.txt               # 角色介绍文案原稿
-├─ 爱素磕点.txt                   # CP 磕点文案原稿
-├─ DesktopPet.exe                # 附带的 Windows 桌面宠物程序
 └─ README.md
 ```
 
@@ -88,12 +81,6 @@ python -m http.server 8080
 - **新增页面**：在 [index.html](index.html) 中添加 `.page` 区块和带 `data-page` 的入口，并在 [router.js](assets/js/core/router.js) 的 `PAGE_IDS` 中登记；其它模块可通过 `Ansy.bus.on('page:change', handler)` 感知页面切换。
 - **Live2D 动作与表情**：当前只保留界面实际使用的动作与表情（爱音 `mtn_wink01_C`、素世 `mtn_smile02_L`，表情均为 `exp_smile01`），在 [live2d.js](assets/js/live2d/live2d.js) 中通过 `tapMotionIndex` 和 `expressionName` 配置。若要新增，需同步更新对应 `model3.json` 与 [optimize-assets.py](tools/optimize-assets.py) 中的 `LIVE2D_UI_ASSETS`。
 - **资源维护**：[optimize-assets.py](tools/optimize-assets.py) 是可选脚本，用于把原始图片、音频和 Live2D 素材压缩为站内使用的格式；它不是运行本站的必需步骤，需要 Python 3.10+、Pillow、ffmpeg 及一份原始素材目录。
-
-## 其它仓库内容
-
-- [MyGO!!!!!大富翁_v3.html](MyGO!!!!!大富翁_v3.html)：独立开发的 MyGO 主题大富翁页面（v3.0），目前未从主页接入，可单独打开。
-- [爱素角色介绍.txt](爱素角色介绍.txt)、[爱素磕点.txt](爱素磕点.txt)：站内角色介绍与 CP 分析的文字原稿。
-- [DesktopPet.exe](DesktopPet.exe)：附带的 Windows 桌面宠物程序，与网页主站互不依赖。
 
 ## 版权与免责声明
 
