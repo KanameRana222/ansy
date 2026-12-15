@@ -1,0 +1,498 @@
+/* ============================================================
+   pages.css — CP 磕点、互动游戏与 MyGO 大富翁页面
+   ============================================================ */
+
+/* ===== CP 磕点 ===== */
+.cp-intro {
+  padding: 8px 0 20px;
+  text-align: center;
+}
+.cp-intro-text {
+  display: inline-block;
+  padding: 14px 20px;
+  border: 1px solid var(--accent-12);
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text-light);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  line-height: 1.9;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.cp-section {
+  margin-bottom: 32px;
+}
+.cp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 16px 0 12px;
+  border-bottom: 2px solid var(--accent-15);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.cp-num {
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--accent-12);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cp-label {
+  color: var(--text);
+}
+.cp-sub-label {
+  margin-left: 4px;
+  color: var(--text-light);
+  font-size: 15px;
+  font-weight: 400;
+}
+.cp-card {
+  margin-bottom: 14px;
+  padding: 18px 18px 20px;
+  border: 1px solid var(--accent-08);
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  transform: translateZ(0);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.cp-card:hover {
+  border-color: var(--accent-15);
+  box-shadow: 0 8px 28px var(--soyo-15);
+  transform: translateY(-2px);
+}
+.cp-card-full {
+  grid-column: 1 / -1 !important;
+}
+.cp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cp-icon {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--anon-bg), var(--soyo-bg));
+  font-size: 16px;
+  line-height: 1;
+}
+.cp-card-title {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.cp-card-body {
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.cp-card-body p {
+  margin-bottom: 6px;
+}
+.cp-card-body p:last-child {
+  margin-bottom: 0;
+}
+.cp-card-body em {
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 500;
+}
+.cp-quote {
+  margin: 6px 0 10px;
+  padding: 8px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-06);
+  color: var(--text);
+  font-size: 13.5px;
+}
+.cp-card-anon {
+  border-left: 3px solid var(--anon);
+}
+.cp-card-soyo {
+  border-left: 3px solid var(--soyo);
+}
+.cp-highlight-anon {
+  color: var(--anon);
+}
+.cp-highlight-soyo {
+  color: var(--soyo);
+}
+.cp-summary {
+  margin-top: 14px;
+  padding: 14px 20px;
+  border: 1px dashed var(--accent-20);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--anon-06), var(--soyo-06));
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  line-height: 1.85;
+  text-align: center;
+}
+.cp-summary-icon {
+  margin: 0 8px;
+  color: var(--accent);
+}
+.cp-layer {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--accent-06);
+}
+.cp-layer:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.cp-layer-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--accent-10);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.cp-layer p {
+  margin-top: 4px;
+}
+.cp-card-final {
+  border: 1px solid var(--accent-18);
+  background: linear-gradient(135deg, var(--anon-05), var(--soyo-05));
+}
+.cp-final-highlight {
+  color: var(--accent);
+  font-weight: 700;
+}
+.cp-final-duo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--white-40);
+  text-align: center;
+}
+.cp-final-anon {
+  color: var(--anon);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cp-final-soyo {
+  color: var(--soyo);
+  font-size: 15px;
+  font-weight: 600;
+}
+.cp-duo-comment {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+@media (min-width: 480px) {
+  .cp-duo-comment { flex-direction: row; }
+  .cp-duo-left,
+  .cp-duo-right { flex: 1; }
+}
+.cp-duo-left,
+.cp-duo-right {
+  padding: 10px 14px;
+  border: 1px solid var(--accent-08);
+  border-radius: 10px;
+  background: var(--white-30);
+}
+.cp-name-tag {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.anon-tag {
+  background: var(--anon-bg);
+  color: var(--anon);
+}
+.soyo-tag {
+  background: var(--soyo-bg);
+  color: var(--soyo);
+}
+.cp-chase-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--white-30);
+  font-size: 13px;
+}
+.cp-chase-tag {
+  padding: 0 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.cp-chase-tag.逃 {
+  color: var(--chase-blue);
+}
+.cp-chase-tag.追 {
+  color: var(--anon);
+}
+.cp-chase-divider {
+  color: var(--text-light);
+  opacity: 0.3;
+}
+.cp-chase-block {
+  padding: 10px 0 4px;
+}
+.cp-chase-subtitle {
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cp-chase-ending {
+  padding: 14px 0 0;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.9;
+  text-align: center;
+}
+.cp-chase-ending .cp-quote {
+  border-left-color: var(--anon);
+  background: var(--anon-06);
+  text-align: center;
+}
+
+/* ===== 互动游戏 ===== */
+.game-section {
+  margin: 16px 0;
+  padding: 24px 20px;
+  border: 2px dashed var(--accent-25);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--anon-bg), var(--soyo-bg));
+}
+.game-title {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+.game-title span {
+  color: var(--accent);
+}
+.game-desc {
+  margin-bottom: 16px;
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+}
+.game-demo {
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--white-50);
+}
+.game-score {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.game-score .score-anon {
+  color: var(--anon);
+  font-weight: 600;
+}
+.game-score .score-soyo {
+  color: var(--soyo);
+  font-weight: 600;
+}
+.game-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.game-btn {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform var(--dur-fast) ease, box-shadow var(--dur-fast) ease, filter var(--dur-fast) ease;
+}
+.game-btn:hover {
+  filter: brightness(1.02);
+  transform: translateY(-1px);
+}
+.game-btn:active {
+  transform: scale(0.95);
+}
+.game-btn.anon {
+  background: linear-gradient(135deg, var(--anon), var(--anon-grad));
+  box-shadow: 0 4px 15px var(--anon-40);
+  color: var(--white);
+}
+.game-btn.soyo {
+  background: linear-gradient(135deg, var(--soyo), var(--soyo-grad));
+  box-shadow: 0 4px 15px var(--soyo-40);
+  color: var(--white);
+  text-shadow: 0 1px 1px rgba(126, 85, 0, 0.28);
+}
+.game-btn.reset-btn {
+  flex: none;
+  margin-top: 8px;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-grad));
+  box-shadow: 0 4px 15px var(--accent-40);
+  color: var(--white);
+  text-shadow: 0 1px 1px rgba(126, 85, 0, 0.22);
+}
+.game-status {
+  min-height: 24px;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+.game-hint {
+  margin-top: 4px;
+  color: var(--text-light);
+  font-size: 12px;
+  text-align: center;
+  opacity: 0.7;
+}
+.game-btn.anon.playing {
+  animation: pulse-anon 0.5s ease infinite;
+}
+.game-btn.soyo.playing {
+  animation: pulse-soyo 0.5s ease infinite;
+}
+@keyframes pulse-anon {
+  0%, 100% { box-shadow: 0 4px 15px var(--anon-40); }
+  50% { box-shadow: 0 4px 25px var(--anon-70); }
+}
+@keyframes pulse-soyo {
+  0%, 100% { box-shadow: 0 4px 15px var(--soyo-40); }
+  50% { box-shadow: 0 4px 25px var(--soyo-70); }
+}
+.game-canvas {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 560 / 260;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: var(--canvas-bg);
+  box-shadow: 0 4px 20px var(--black-30);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.game2-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.game2-score {
+  margin-top: 8px;
+  color: var(--text-light);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.game2-score span {
+  font-weight: 700;
+}
+.game2-score .cur {
+  color: var(--soyo);
+}
+.game2-score .high {
+  color: var(--anon);
+}
+.game-reset-wrap {
+  margin-top: 8px;
+  text-align: center;
+}
+.game-section.game-section-alt {
+  background: linear-gradient(135deg, var(--anon-05), var(--soyo-05));
+}
+.game-desc.game-desc-sm {
+  font-size: 13px;
+}
+
+/* ===== MyGO 大富翁（占位页） ===== */
+.monopoly-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.monopoly-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: monopolyFloat 5s ease-in-out infinite;
+}
+.monopoly-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+}
+@keyframes monopolyFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+.monopoly-title {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 700;
+}
+.monopoly-desc {
+  max-width: 400px;
+  color: var(--text-light);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.monopoly-notice {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: 1px dashed var(--accent-25);
+  border-radius: 12px;
+  background: var(--accent-10);
+  color: var(--text-light);
+  font-size: 13px;
+}

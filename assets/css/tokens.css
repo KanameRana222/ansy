@@ -1,0 +1,106 @@
+/* ============================================================
+   tokens.css — 设计令牌（Design Tokens）
+   色板沿用原版：爱音粉、素世黄、灯蓝与暖橙强调色。
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* ---- 角色与主题色 ---- */
+  --anon: #FF8899;
+  --anon-light: #FFB3C2;
+  --anon-bg: rgba(255, 136, 153, 0.08);
+  --soyo: #FFDD88;
+  --soyo-light: #FFE9B3;
+  --soyo-bg: rgba(255, 221, 136, 0.08);
+  --tomori: #77BBDD;
+  --accent: #FFB391;
+  --text: #2d2d3a;
+  --text-light: #666;
+  --bg: #faf8ff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --shadow: 0 4px 20px rgba(255, 221, 136, 0.12);
+  --white: #ffffff;
+  --text-dark: #2d1f1a;
+  --overlay-bg: rgba(0, 0, 0, 0.55);
+
+  /* ---- 入口弹窗按钮 ---- */
+  --support: #e65c4b;
+  --support-hover: #d94f3e;
+  --support-shadow: #a33f32;
+  --support-glow: rgba(230, 92, 75, 0.3);
+  --oppose: #4b5b6b;
+  --oppose-hover: #3d4c5a;
+  --oppose-shadow: #2a3744;
+  --oppose-glow: rgba(50, 60, 70, 0.2);
+
+  /* ---- 其他画面色彩 ---- */
+  --chase-blue: #7799CC;
+  --canvas-bg: #1a1a2e;
+  --petal: #FF87A1;
+  --anon-grad: #FFA8B5;
+  --soyo-grad: #FFE699;
+  --accent-grad: #FFCC99;
+
+  /* ---- 半透明色阶（沿用原版命名） ---- */
+  --anon-05: rgba(255, 136, 153, 0.05);
+  --anon-06: rgba(255, 136, 153, 0.06);
+  --anon-15: rgba(255, 136, 153, 0.15);
+  --anon-40: rgba(255, 136, 153, 0.4);
+  --anon-70: rgba(255, 136, 153, 0.7);
+  --soyo-05: rgba(255, 221, 136, 0.05);
+  --soyo-06: rgba(255, 221, 136, 0.06);
+  --soyo-10: rgba(255, 221, 136, 0.10);
+  --soyo-15: rgba(255, 221, 136, 0.15);
+  --soyo-18: rgba(255, 221, 136, 0.18);
+  --soyo-20: rgba(255, 221, 136, 0.20);
+  --soyo-40: rgba(255, 221, 136, 0.4);
+  --soyo-70: rgba(255, 221, 136, 0.7);
+  --accent-06: rgba(255, 179, 145, 0.06);
+  --accent-08: rgba(255, 179, 145, 0.08);
+  --accent-10: rgba(255, 179, 145, 0.10);
+  --accent-12: rgba(255, 179, 145, 0.12);
+  --accent-15: rgba(255, 179, 145, 0.15);
+  --accent-18: rgba(255, 179, 145, 0.18);
+  --accent-20: rgba(255, 179, 145, 0.2);
+  --accent-22: rgba(255, 179, 145, 0.22);
+  --accent-25: rgba(255, 179, 145, 0.25);
+  --accent-40: rgba(255, 179, 145, 0.4);
+  --white-30: rgba(255, 255, 255, 0.3);
+  --white-40: rgba(255, 255, 255, 0.4);
+  --white-50: rgba(255, 255, 255, 0.5);
+  --white-60: rgba(255, 255, 255, 0.6);
+  --black-05: rgba(0, 0, 0, 0.05);
+  --black-15: rgba(0, 0, 0, 0.15);
+  --black-25: rgba(0, 0, 0, 0.25);
+  --black-30: rgba(0, 0, 0, 0.3);
+  --black-35: rgba(0, 0, 0, 0.35);
+  --black-75: rgba(0, 0, 0, 0.75);
+
+  /* ---- 层级体系 ---- */
+  --z-bg: -1;
+  --z-content: 1;
+  --z-sticky: 10;
+  --z-modal: 100;
+  --z-overlay: 200;
+  --z-toast: 300;
+  --z-particle: 400;
+
+  /* ---- 字体 ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", "SF Mono", Consolas,
+    "Courier New", var(--font-sans), monospace;
+
+  /* ---- 动效曲线与时长 ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+
+  /* ---- 布局 ---- */
+  --container-max: 1200px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+}

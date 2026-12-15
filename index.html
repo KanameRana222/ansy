@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>素年锦音——非官方爱素同人爱好者网站</title>
+  <meta name="description" content="素年锦音——千早爱音与长崎素世的非官方同人爱好者网站。角色简介、CP 磕点、合拍练习室与爱素快跑等互动内容。">
+  <meta name="theme-color" content="#faf8ff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="素年锦音——非官方爱素同人爱好者网站">
+  <meta property="og:description" content="千早爱音与长崎素世的非官方同人爱好者网站。">
+  <meta property="og:type" content="website">
+
+  <!-- ===== 站点图标 ===== -->
+  <link rel="icon" href="./assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/images/apple-touch-icon.png">
+
+  <!-- ===== 样式：令牌 → 基础 → 布局 → 组件 → 页面 → 特效 ===== -->
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/layout.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/pages.css">
+  <link rel="stylesheet" href="./assets/css/effects.css">
+
+  <!-- ===== 模块脚本（defer，按依赖顺序执行；Live2D 依赖库由 live2d.js 延迟加载） ===== -->
+  <script defer src="./assets/js/core/app.js"></script>
+  <script defer src="./assets/js/features/entry-modal.js"></script>
+  <script defer src="./assets/js/features/music.js"></script>
+  <script defer src="./assets/js/features/typewriter.js"></script>
+  <script defer src="./assets/js/features/birthday.js"></script>
+  <script defer src="./assets/js/features/particles.js"></script>
+  <script defer src="./assets/js/features/sakura.js"></script>
+  <script defer src="./assets/js/features/qq-copy.js"></script>
+  <script defer src="./assets/js/games/rhythm.js"></script>
+  <script defer src="./assets/js/games/runner.js"></script>
+  <script defer src="./assets/js/live2d/live2d.js"></script>
+  <script defer src="./assets/js/core/router.js"></script>
+  <script defer src="./assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <noscript>
+    <p class="noscript-tip">本站的 Live2D 角色、音乐、生日倒计时与互动游戏需要启用 JavaScript 才能运行。</p>
+  </noscript>
+
+  <!-- ===== 背景装饰 ===== -->
+  <div class="bg-decoration" aria-hidden="true">
+    <div class="bg-circle anon"></div>
+    <div class="bg-circle soyo"></div>
+    <div class="bg-circle tomori"></div>
+  </div>
+
+  <!-- ===== 入口弹窗 ===== -->
+  <div class="overlay" id="entryOverlay" role="dialog" aria-modal="true" aria-labelledby="entryQuestion">
+    <div class="modal" id="entryModal">
+      <div class="modal-question" id="entryQuestion">
+        你支持 <em>爱素</em> 吗？
+      </div>
+      <div class="modal-btns" id="entryBtns">
+        <button type="button" class="modal-btn modal-btn-support" id="supportBtn">支持</button>
+        <button type="button" class="modal-btn modal-btn-oppose" id="opposeBtn">反对</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 全局音乐播放器 ===== -->
+  <div class="music-player" id="music-player">
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="播放背景音乐" aria-pressed="false" title="播放 / 暂停背景音乐">
+      <span id="music-icon" aria-hidden="true">☊</span>
+    </button>
+  </div>
+
+  <!-- ===== 应用 ===== -->
+  <div id="app" class="app-container">
+    <main class="app-main" id="main-content" tabindex="-1">
+
+      <!-- ============================================================ -->
+      <!-- ===== 主页 ===== -->
+      <!-- ============================================================ -->
+      <article id="page-home" class="page active" aria-label="首页">
+        <header class="hero">
+          <!-- 左侧：爱音 Live2D 角色 -->
+          <div class="hero-live2d l2d-container-anon" id="l2d-container-anon" role="button" tabindex="0" aria-label="千早爱音 Live2D 角色，点击或按回车与她互动">
+            <div class="loading-tip" id="l2d-loading-anon">✦ 加载中 ✦</div>
+            <div class="thought-bubble" id="thoughtBubble-anon" aria-live="polite">
+              <div class="bubble-body" id="bubbleText-anon">加载中...</div>
+            </div>
+          </div>
+
+          <!-- 右侧：素世 Live2D 角色 -->
+          <div class="hero-live2d hero-live2d-right l2d-container-soyo" id="l2d-container-soyo" role="button" tabindex="0" aria-label="长崎素世 Live2D 角色，点击或按回车与她互动">
+            <div class="loading-tip" id="l2d-loading-soyo">✦ 加载中 ✦</div>
+            <div class="thought-bubble thought-bubble-soyo" id="thoughtBubble-soyo" aria-live="polite">
+              <div class="bubble-body" id="bubbleText-soyo">加载中...</div>
+            </div>
+          </div>
+
+          <!-- 中间：标题 + 信息 -->
+          <div class="hero-center">
+            <h1 class="hero-title">
+              <img src="./assets/images/title-anon.webp" alt="爱音" class="hero-icon" width="138" height="162" decoding="async">
+              素年锦音
+              <img src="./assets/images/title-soyo.webp" alt="素世" class="hero-icon" width="146" height="162" decoding="async">
+            </h1>
+            <p class="hero-subtitle">ANON × SOYO</p>
+            <div class="hero-names">
+              <span class="name-tag anon">千早爱音</span>
+              <span class="name-x" aria-hidden="true">×</span>
+              <span class="name-tag soyo">长崎素世</span>
+            </div>
+            <p class="hero-desc">
+              <span class="hero-desc-line">无论你<span class="highlight-text">真实</span>的一面</span><span class="hero-desc-line">还是<span class="highlight-text">虚伪</span>的一面，</span><br class="hero-desc-break">
+              <span class="hero-desc-line">我都喜欢。</span>
+            </p>
+          </div>
+        </header>
+
+        <div class="divider" aria-hidden="true">◆ ◇ ◆ ◇ ◆</div>
+
+        <!-- ===== 打字机循环 ===== -->
+        <div class="typing-container" aria-hidden="true">
+          <div class="typing-inner">
+            <div class="typing-line">
+              <span id="typingText" class="typing-text"></span>
+            </div>
+            <div class="typing-caption">—— 爱素 · 絮语 ——</div>
+          </div>
+        </div>
+
+        <!-- ===== 模块导航 ===== -->
+        <nav class="module-grid" aria-label="内容导航">
+          <div class="module-card" data-page="story" role="button" tabindex="0" aria-label="角色简介：从素世世到小爱音，两个人的故事">
+            <span class="icon" aria-hidden="true">
+              <img src="./assets/images/module-story.webp" class="module-icon" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </span>
+            <h3>角色简介</h3>
+            <p>「从"素世世"到"小爱音"，两个人的故事」</p>
+          </div>
+          <div class="module-card" data-page="cp" role="button" tabindex="0" aria-label="CP磕点：利用过、崩溃过、追回来，然后是一辈子">
+            <span class="icon" aria-hidden="true">
+              <img src="./assets/images/module-cp.webp" class="module-icon" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </span>
+            <h3>CP磕点</h3>
+            <p>「利用过、崩溃过、追回来——然后是一辈子」</p>
+          </div>
+          <div class="module-card" data-page="game" role="button" tabindex="0" aria-label="互动游戏：合拍练习室与爱素快跑">
+            <span class="icon" aria-hidden="true">
+              <img src="./assets/images/module-game.webp" class="module-icon" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </span>
+            <h3>互动游戏</h3>
+            <p>「合拍练习室 · 爱素快跑」</p>
+          </div>
+          <div class="module-card" data-page="monopoly" role="button" tabindex="0" aria-label="MyGO大富翁：在青春的迷途与呐喊中，掷下命运的骰子">
+            <span class="icon" aria-hidden="true">
+              <img src="./assets/images/module-monopoly.webp" class="module-icon" width="128" height="128" alt="" loading="lazy" decoding="async">
+            </span>
+            <h3>MyGO大富翁</h3>
+            <p>「在青春的迷途与呐喊中，掷下命运的骰子，重新拼凑那破碎的拼图」</p>
+          </div>
+        </nav>
+
+        <!-- ===== 生日倒计时、社交图标与结尾装饰 ===== -->
+        <div class="ending-section">
+      <div class="birthday-container" id="birthday-container">
+        <img id="avatar" class="birthday-avatar" src="" alt="avatar" width="40" height="40" loading="lazy" decoding="async">
+        <span id="birthday-text" class="birthday-text"></span>
+      </div>
+      
+      <div class="social-container" id="social-container">
+        
+        <a class="social-link" id="bilibili-link" href="https://space.bilibili.com/3493082876086571" target="_blank" rel="noopener noreferrer" aria-label="B站">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024" fill="#FB7299" class="social-icon-bili">
+            <path d="M360.896 183.968l-90.912-88.096s-14.208-17.472 9.824-37.248c24.16-19.648 25.376-10.912 33.504-5.472s135.2 130.816 135.2 130.816h-87.616z m301.952 3.264l90.912-88.096s14.208-17.472-9.824-37.248c-24.032-19.648-25.376-10.912-33.504-5.472s-135.2 130.816-135.2 130.816h87.616zM1004 350.336c-3.264-137.984-123.168-164.192-123.168-164.192s-614.336-4.96-742.496 0C10.176 222.304 20 350.336 20 350.336s1.696 274.272-0.128 413.12c13.824 138.848 120.864 160.928 120.864 160.928s42.72 0.864 73.92 0.864c3.264 8.992 5.696 52.544 54.24 52.544 48.416 0 54.24-52.544 54.24-52.544s354.88-1.696 384.352-1.696c1.696 14.816 8.992 54.976 57.536 54.24 48.416-0.864 51.712-57.536 51.712-57.536s16.384-1.696 65.664 0C997.344 898.88 1004 764.192 1004 764.192s-1.568-275.872 0-413.856z m-98.912 439.232c0 21.728-17.248 39.456-38.464 39.456H167.2c-21.248 0-38.464-17.6-38.464-39.456V326.336c0-21.728 17.248-39.456 38.464-39.456h699.424c21.248 0 38.464 17.6 38.464 39.456v463.232zM202.4 457.152l205.344-39.456 15.52 77.184-203.648 39.456z m638.976 0l-205.344-39.456-15.648 77.184 203.776 39.456z m-418.08 191.392s45.152 81.312 95.264-26.336c48.416 105.088 101.824 27.904 101.824 27.904l30.336 19.776s-56.672 91.136-131.424 22.208c-63.232 68.928-129.728-21.952-129.728-21.952l33.728-21.6z"/>
+          </svg>
+        </a>
+        
+        <a class="social-link" id="qq-link" href="#" aria-label="复制 QQ 号" title="点击复制 QQ 号">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="social-icon-qq">
+            <path d="M15.61 21.31c-.25 0-.5-.03-.75-.06-.92-.11-1.75-.55-2.36-1.25-.32.12-.66.12-.98 0-.5.66-1.45 1.13-2.55 1.25-1.55.17-3.24-.27-3.39-1.3-.12-.81.87-1.43 1.91-1.77-.6-.66-1.02-1.49-1.2-2.38l-.01.01c-.59.73-.98 1.18-1.43 1.18-.05 0-.1-.01-.15-.03-.17-.06-.31-.21-.4-.44-.38-.81-.22-2.35.35-3.53 0 0 0-.01.01-.01.29-.53.65-1.02 1.07-1.46-.15-.27-.25-.56-.28-.87v-.07c.01-.45.25-.87.62-1.11-.26-1.72.23-3.46 1.37-4.77 1.15-1.34 2.82-2.08 4.57-2.02h.11c1.53 0 3.04.61 4.15 1.69 1.15 1.11 1.8 2.64 1.82 4.24v.17c.01.23 0 .45-.02.68.33.21.5.48.5 1.13 0 .32-.02.65-.23.84.31.42.67 1.01.97 1.47l.06.1c.48.76.55 1.74.54 2.25 0 .4-.05 1.37-.43 1.65-.09.06-.17.09-.28.09h-.1c-.61 0-.97-.55-1.36-1.14l-.04-.05c-.21.86-.61 1.67-1.19 2.33.64.22 1.95.73 1.77 1.71-.13.83-1.31 1.46-2.68 1.46zm-9.11-1.49h-.01zm5.86-.27h.01zm6.48-3.28zm-1.1-5.51z" fill="#2B82D9" />
+          </svg>
+        </a>
+
+        <a class="social-link" id="rednote-link" href="https://www.xiaohongshu.com/user/profile/63e0b8cc0000000027037da8" target="_blank" rel="noopener noreferrer" aria-label="小红书">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 1699 1024" class="social-icon-rednote">
+            <path d="M1301.588 691.021c-5.909 0-12.514-0.695-20.509-1.738-23.29-3.823-35.456-15.642-40.323-39.628h22.247c7.648 0 13.905 0 19.814 0.348h1.738c7.3 0 12.514-1.738 15.99-5.562 3.824-3.824 5.215-9.386 5.215-16.685-0.348-8.69-0.348-17.381-0.348-26.072 0-8.342 0-16.685-0.347-25.028-0.696-18.423-12.167-30.242-29.548-30.59-11.123-0.347-22.942-0.347-37.89-0.347h-59.79v144.607h-51.099V546.761h-65.699v-53.185h63.614v-70.565h-42.41v-51.795c4.172-0.347 8.344-0.347 12.863-0.695 7.3-0.348 15.295-0.695 23.637-1.043l6.605-0.347v-22.248h51.1c0 5.214 1.042 11.124 5.214 15.643 6.257 7.3 17.033 8.343 25.723 8.69 46.233 0.695 69.87 25.376 70.913 72.652 0.348 9.733 0 19.118 0 29.2v20.856l7.3-0.348h5.562c33.023 0 53.88 13.905 65.7 43.8V648.96c-14.253 31.285-29.2 42.061-55.272 42.061z m-123.75-264.187v15.99c0 12.515-0.348 23.29 0.695 34.067 0.695 7.3 10.428 15.99 18.076 15.99 3.128 0 28.504-0.347 29.547-11.471 1.39-13.905 2.781-32.328-2.433-48.666-2.433-7.3-11.124-8.69-23.638-10.428-4.519-0.696-9.386-1.39-13.557-2.434l-8.69-1.738v8.69z m-681.672 263.84c-3.824 0-7.995-0.348-12.166-1.043-21.205-3.476-32.676-16.338-35.11-39.628h43.105v-303.12h51.447v74.737c0 70.914 0 144.26-0.348 216.564-0.348 33.023-17.728 52.49-46.928 52.49zM389.45 653.13c-11.472-19.814-21.9-38.585-32.676-57.356v-5.91c1.39-6.604 2.433-13.556 3.824-20.161 3.128-15.643 6.257-31.98 8.342-48.318 2.434-20.51 3.824-40.324 5.215-61.528 0.347-6.952 1.042-13.905 1.39-21.205h54.575c-2.433 19.814-3.823 40.324-4.866 59.79-2.781 54.923-5.562 106.718-35.804 154.688z m397.323-51.447c-13.905 0-28.505-0.347-43.104-1.738-3.824-0.347-9.038-1.738-11.472-5.909-2.085-3.476-2.085-8.69 0.348-14.947 5.562-13.557 11.819-26.767 17.728-39.976 2.781-5.91 5.562-11.471 7.995-17.38l14.948-32.677h-31.286c-3.823 0-7.3 0-10.776-0.347-11.818-0.348-19.118-2.781-21.9-7.3-3.128-5.214-0.347-14.252 2.782-21.205 12.514-27.461 26.07-54.923 39.28-81.341 5.214-10.776 10.776-21.552 15.99-31.98h49.71c-2.782 5.213-5.563 10.775-8.344 15.99-12.166 23.637-23.985 45.885-32.328 68.132l-3.823 10.08 10.776-0.695c22.942-1.39 43.799-2.433 67.437-3.823-7.648 15.295-36.5 73.694-36.5 73.694-1.043 1.738-1.738 3.824-2.78 5.562s-1.739 3.476-2.782 5.562c-8.342 17.033-12.166 24.68-7.995 31.632s12.514 7.3 31.286 7.648h1.738l-3.129 6.257c-5.91 11.471-11.124 22.247-17.033 32.676-0.348 0.695-1.39 1.39-2.086 1.738h-13.904c-3.129 0.347-6.953 0.347-10.776 0.347z m534.283-179.02c-4.172 0-8.69-0.348-13.905-1.044-3.823-19.119-4.171-41.713 12.514-49.36 3.477-1.739 6.953-2.434 10.081-2.434 8.69 0 17.729 5.91 27.81 17.728v15.99c-7.996 13.21-19.467 19.12-36.5 19.12z m-491.18 268.705c1.391-2.78 2.434-5.214 3.825-7.648 7.3-14.947 14.6-29.2 22.247-42.408 0.695-0.348 3.476-1.39 11.124-1.39 6.257-0.349 12.861-0.349 21.552-0.349h35.804V423.011h-41.714v-50.404h137.655v49.36h-41.366v217.26h37.543c8.342 0 14.947 0 21.204-0.348h0.695c4.867 0 6.257 0 6.605 7.995v0.696c1.39 21.204 2.086 35.109-1.738 39.28s-17.728 4.171-39.976 4.171h-173.46v0.348z m-139.045-0.348c9.386-18.77 17.728-34.761 25.028-49.36l1.738-3.477h88.99c-1.043 1.738-1.738 3.476-2.781 5.214-8.343 16.338-15.295 30.243-22.943 44.147-0.695 1.043-3.824 3.129-5.214 3.129-17.728 0.347-35.109 0.347-49.709 0.347H690.83z m-47.275-39.628c-25.029-30.59-39.28-107.065-39.628-213.087h51.099c0.695 10.08 1.043 20.161 1.39 30.242 1.043 27.114 2.434 55.27 8.343 82.385 9.386 39.28-4.519 71.26-21.204 100.46z" fill="#FF0000" />
+          </svg>
+        </a>
+      </div>
+      <div class="ending-decoration" aria-hidden="true">♪ ♫ ♪</div>
+    </div>
+      </article>
+
+      <!-- ============================================================ -->
+      <!-- ===== 二级页面：角色简介 ===== -->
+      <!-- ============================================================ -->
+      <article id="page-story" class="page" aria-labelledby="story-title">
+        <header class="page-header">
+    <button type="button" class="back-btn" data-back>← 返回</button>
+    <h2 class="page-title" id="story-title">📖 角色简介</h2>
+  </header>
+
+  <h3 class="char-heading-anon">✦ 千早爱音（Anon Chihaya）</h3>
+
+<div class="card anon-border">
+  <div class="card-header">
+    <span class="card-icon">🎸</span>
+    <h4 class="card-title">基本信息</h4>
+  </div>
+  <div class="info-row">
+    <table class="info-table">
+      <tr class="portrait-row-mobile"><td colspan="2"><div class="char-portrait-mobile"><img src="./assets/images/profile-anon.png" alt="千早爱音" width="501" height="498" loading="lazy" decoding="async"></div></td></tr>
+      <tr><td class="label">登场作品</td><td class="value">《BanG Dream! It's MyGO!!!!!》<br>《BanG Dream! Ave Mujica》<br>《BanG Dream! 少女乐团派对！》</td></tr>
+      <tr><td class="label">配音</td><td class="value">立石凛</td></tr>
+      <tr><td class="label">生日</td><td class="value">9月8日</td></tr>
+      <tr><td class="label">年龄</td><td class="value">15岁</td></tr>
+      <tr><td class="label">身高</td><td class="value">160cm</td></tr>
+      <tr><td class="label">所属乐队</td><td class="value">MyGO!!!!!</td></tr>
+      <tr><td class="label">担当</td><td class="value">吉他手</td></tr>
+      <tr><td class="label">绰号/昵称</td><td class="value">圣爱音、小爱音</td></tr>
+    </table>
+    <div class="char-portrait-pc">
+      <img src="./assets/images/profile-anon.png" alt="千早爱音" width="501" height="498" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+
+  <div class="card anon-border">
+    <div class="card-header">
+      <span class="card-icon">🏫</span>
+      <h4 class="card-title">身份背景</h4>
+    </div>
+    <p class="card-content">
+      羽丘女子学园高中一年级学生<br>
+      初中时担任学生会长，成绩优秀<br>
+      曾赴英国留学，但因无法适应环境而退学转回日本<br>
+      是MyGO!!!!!乐队的发起人<br>
+      姓氏"千早"来自东京都丰岛区千早町
+    </p>
+  </div>
+
+  <div class="card anon-border">
+    <div class="card-header">
+      <span class="card-icon">☀️</span>
+      <h4 class="card-title">角色形象与性格</h4>
+    </div>
+    <div class="card-content">
+      <p><strong class="text-anon">表层性格：活泼开朗的优等生</strong></p>
+      <p>精力充沛，品学兼优，喜欢成为焦点<br>
+      爱慕虚荣，渴望得到他人的认可和关注<br>
+      组乐队的初衷是为了引人注目<br>
+      会主动"挑选"朋友，社交能力较强<br>
+      负责乐队的社交账号运营和服装设计</p>
+      <br>
+      <p><strong class="text-anon">深层性格：边界感极强的孤独者</strong></p>
+      <p>看似开朗，实则边界感很强<br>
+      初中三年虽处在社交圈中心，却没有一个真正交心的朋友<br>
+      温和更多是社交策略，并非毫无保留的付出<br>
+      一旦决定切割，会比任何人都决绝<br>
+      被称为"阳光忧郁"型的角色——底色温暖，背后却有失败的阴影</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🩹</span>
+      <h4 class="card-title">性格缺陷</h4>
+    </div>
+    <p class="card-content">面对困难时会有逃避倾向（如留学失败逃回日本、吉他技术不佳时想过放弃）<br>爱慕虚荣，容易为了面子行事</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🏠</span>
+      <h4 class="card-title">角色生活</h4>
+    </div>
+    <p class="card-content">
+      居家时会戴眼镜<br>
+      喜欢的食物：熏三文鱼、水果三明治<br>
+      讨厌的食物：梅干和其他酸的东西<br>
+      喜欢企鹅
+    </p>
+  </div>
+
+  <div class="card anon-border">
+    <div class="card-header">
+      <span class="card-icon">💬</span>
+      <h4 class="card-title">人物关系与其他角色评价</h4>
+    </div>
+    <div class="card-content">
+      <div class="comment-block">
+        <span class="speaker">高松灯的评价：</span>
+        <p class="text">"爱音…一直…前进着，就算…走进…死胡同…也会寻找…其他路…试着继续…前进，还拉着…我一起。"</p>
+      </div>
+      <div class="comment-block">
+        <span class="speaker">要乐奈的评价：</span>
+        <p class="text">"（爱音是个）有趣的女人。"</p>
+      </div>
+      <div class="comment-block">
+        <span class="speaker">椎名立希的评价：</span>
+        <p class="text">"你（爱音）在逃避吉他。你不会弹吉他吧？而且总是在找理由逃避练习。"</p>
+      </div>
+      <div class="comment-block">
+        <span class="speaker">与长崎素世的关系：</span>
+        <p class="text">起初被素世当作利用的工具人<br>
+        是唯一能直接戳破素世自我欺骗的人<br>
+        被利用后没有歇斯底里，安静退出，甚至不忘关上门<br>
+        最终主动把素世拉回乐队，给予对方台阶<br>
+        和解后两人关系融洽，会出现互相毒舌、挖苦的日常</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card anon-border">
+    <div class="card-header">
+      <span class="card-icon">🌟</span>
+      <h4 class="card-title">剧情关键点与人物成长</h4>
+    </div>
+    <p class="card-content">
+      留学失败是她不愿提及的伤疤，也是她逃避倾向的根源<br>
+      加入MyGO!!!!!后，从"玩票"心态转变为认真对待乐队<br>
+      私下拼命练习吉他到手指贴上创可贴，是团队里成长最明显的成员<br>
+      在乐队分崩离析时展现出"圣爱音"的品格：包容、行动力强、不计前嫌<br>
+      高情商体现在能敏锐察觉灯的情绪，也能看穿素世的伪装
+    </p>
+  </div>
+
+  <div class="card anon-border card-anon-tint">
+    <div class="card-header">
+      <span class="card-icon">💫</span>
+      <h4 class="card-title">角色总结</h4>
+    </div>
+    <p class="card-content">
+      千早爱音不是完美的天才，而是一个会逃避、会虚荣、但又无比努力和善良的"普通人的理想化投射"。她调和了乐队里其他成员的各种"重力"，是黏合所有人的关键。她的成长曲线是一个"有着小缺点的女孩，在真诚的关系中，被激发出'伟大'一面"的故事。
+    </p>
+  </div>
+
+  <div class="story-divider" aria-hidden="true">◆ ◇ ◆ ◇ ◆</div>
+
+  <h3 class="char-heading-soyo">✦ 长崎素世（Soyo Nagasaki）</h3>
+
+<div class="card soyo-border">
+  <div class="card-header">
+    <span class="card-icon">🎸</span>
+    <h4 class="card-title">基本信息</h4>
+  </div>
+  <div class="info-row">
+    <table class="info-table">
+      <tr class="portrait-row-mobile"><td colspan="2"><div class="char-portrait-mobile"><img src="./assets/images/profile-soyo.png" alt="长崎素世" width="504" height="495" loading="lazy" decoding="async"></div></td></tr>
+      <tr><td class="label">登场作品</td><td class="value">《BanG Dream! It's MyGO!!!!!》<br>《BanG Dream! Ave Mujica》<br>《BanG Dream! 少女乐团派对！》</td></tr>
+      <tr><td class="label">配音</td><td class="value">小日向美香</td></tr>
+      <tr><td class="label">生日</td><td class="value">5月27日</td></tr>
+      <tr><td class="label">年龄</td><td class="value">15岁</td></tr>
+      <tr><td class="label">身高</td><td class="value">162cm</td></tr>
+      <tr><td class="label">所属乐队</td><td class="value">MyGO!!!!!</td></tr>
+      <tr><td class="label">担当</td><td class="value">贝斯手</td></tr>
+      <tr><td class="label">别名</td><td class="value">长崎爽世</td></tr>
+      <tr><td class="label">昵称</td><td class="value">素世世、soyorin</td></tr>
+    </table>
+    <div class="char-portrait-pc">
+      <img src="./assets/images/profile-soyo.png" alt="长崎素世" width="504" height="495" loading="lazy" decoding="async">
+    </div>
+  </div>
+</div>
+
+  <div class="card soyo-border">
+    <div class="card-header">
+      <span class="card-icon">🏫</span>
+      <h4 class="card-title">身份背景</h4>
+    </div>
+    <p class="card-content">
+      月之森女子学园高中一年级学生<br>
+      吹奏乐部低音提琴手<br>
+      原名一之濑素世，小学五年级时因父母离异而改姓"长崎"<br>
+      母亲独自努力工作，提供优渥的物质生活，但因忙碌而长期缺席
+    </p>
+  </div>
+
+  <div class="card soyo-border">
+    <div class="card-header">
+      <span class="card-icon">🌙</span>
+      <h4 class="card-title">角色形象与性格</h4>
+    </div>
+    <div class="card-content">
+      <p><strong class="text-soyo">表层形象：温柔大姐姐</strong></p>
+      <p>以温柔、善解人意的形象著称<br>
+      总是面带微笑，说话轻声细语<br>
+      对他人关怀备至，是月之森女子学园中公认的好人缘</p>
+      <br>
+      <p><strong class="text-soyo">深层性格：极度缺乏安全感的伪装者</strong></p>
+      <p>因家庭破碎，对"归属感"有着极度渴望<br>
+      潜意识里相信只有成为一个"被需要"的温柔的人，才能不被抛弃、获得幸福<br>
+      因此学会了察言观色，将"温柔"变成了保护自己的面具<br>
+      内心矛盾：既渴望依赖别人，又害怕展现真实的自己不被接纳</p>
+      <br>
+      <p><strong class="text-soyo">内心的空洞，被她自己形容为：</strong></p>
+      <div class="story-quote">
+        "这么多颜色混杂在一起的话，肯定会变得相当浑浊吧。"
+      </div>
+      <br>
+      <p><strong class="text-soyo">"虚伪的母亲"式的存在</strong></p>
+      <p>有观众精辟地总结，她是一个"早熟的女儿与虚伪的母亲"的结合体<br>
+      她的温柔是"虚伪"的假面<br>
+      她的执念看似"自私"，但这一切都源于她对温暖和联结最真诚的渴望<br>
+      她并非生来就是个"坏女人"，她只是一个在雨中弄丢了家，然后拼命、笨拙地想把它重建起来的孩子</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🩹</span>
+      <h4 class="card-title">性格缺陷</h4>
+    </div>
+    <p class="card-content">惯于撒谎和伪装，为达目的不惜利用他人<br>沉溺于过去，无法接受失去<br>自我欺骗倾向严重</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-icon">🏠</span>
+      <h4 class="card-title">角色生活</h4>
+    </div>
+    <p class="card-content">
+      擅长指弹与拨片弹奏<br>
+      钟爱蔬菜通心粉汤与红茶<br>
+      厌恶内脏类食物<br>
+      喜好芳香
+    </p>
+  </div>
+
+  <div class="card soyo-border">
+    <div class="card-header">
+      <span class="card-icon">💔</span>
+      <h4 class="card-title">对CRYCHIC的执念</h4>
+    </div>
+    <div class="card-content">
+      <p><strong class="text-soyo">"命运共同体"的魔力</strong></p>
+      <p>CRYCHIC的发起人丰川祥子提出的"命运共同体"理念，对她有致命的吸引力<br>
+      这是她第一次感受到"家"以外的紧密联结<br>
+      因此，当乐队解散后，她无法接受现实，将自己视为"CRYCHIC的最后一名现役成员"</p>
+      <br>
+      <p><strong class="text-soyo">不择手段的"拯救"</strong></p>
+      <p>为了让祥子回心转意，不惜利用千早爱音，精心策划重组乐队<br>
+      在爱音看来是"坏女人"的心机，在她自己看来却是守护最重要之物的困兽之斗</p>
+      <br>
+      <p><strong class="text-soyo">名场面——下跪请求</strong></p>
+      <div class="story-quote">
+        向祥子下跪说出：<br>
+        <em>"只要是我能做的，我什么都愿意做。"</em><br><br>
+        换来的却是祥子的残酷回应：<br>
+        <em>"你这个人，满脑子只想着自己呢。"</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="card soyo-border">
+    <div class="card-header">
+      <span class="card-icon">💬</span>
+      <h4 class="card-title">人物关系网</h4>
+    </div>
+    <div class="card-content">
+      <p><strong class="text-soyo">与千早爱音：互相利用，互相救赎</strong></p>
+      <p>起初将爱音视为利用的工具人<br>
+      但只有直率的爱音能看穿她的伪装，强行闯入她的世界<br>
+      被爱音评价为"坏女人"，但同时也是被爱音强行拉回现实的人<br>
+      最终，爱音的"纠缠"让她有机会被MyGO!!!!!的大家拉回舞台，实现真正的和解<br>
+      和解后不再维持完美假面，会对爱音毒舌、挖苦，展现出孩子气的一面</p>
+      <br>
+      <p><strong class="text-soyo">与若叶睦：无法言说的裂痕</strong></p>
+      <p>睦既是她试图拉拢的旧友，也是说出"从来没觉得玩乐队开心过"而让CRYCHIC彻底瓦解的"帮凶"<br>
+      素世对睦怀有复杂的情感，既有依赖也有怨恨</p>
+      <div class="story-quote">
+        最终退还睦送的黄瓜，并说出：<br>
+        <em>"唯独不希望听到你这样说。"</em><br><br>
+        ——正是这种被"自己人"再次背弃的刺痛感。
+      </div>
+      <br>
+      <p><strong class="text-soyo">与MyGO!!!!!的其他人：学会接纳真实的自己</strong></p>
+      <p>在《诗超绊》的演奏中，被灯的歌声和队友的包容所打动<br>
+      第一次允许自己展现出脆弱和任性的一面<br>
+      完成了与自我和过去的和解</p>
+    </div>
+  </div>
+
+  <div class="card soyo-border card-soyo-tint">
+    <div class="card-header">
+      <span class="card-icon">💫</span>
+      <h4 class="card-title">角色总结</h4>
+    </div>
+    <p class="card-content">
+      长崎素世的角色深度源于她对旧乐队"CRYCHIC"家一般的执念，以及为此不惜利用他人的"坏女人"行径。她的温柔是"虚伪"的假面，她的执念看似"自私"，但这一切都源于她对温暖和联结最真诚的渴望。她是一个"早熟的女儿与虚伪的母亲"的结合体，一个在雨中弄丢了家，然后拼命、笨拙地想把它重建起来的孩子。
+    </p>
+  </div>
+
+  <div class="story-divider" aria-hidden="true">◆ ◇ ◆ ◇ ◆</div>
+
+  <h3 class="char-heading-gradient">✦ 两人关系的核心张力</h3>
+
+  <div class="card card-accent-border">
+    <div class="card-header">
+      <span class="card-icon">⚡</span>
+      <h4 class="card-title">核心张力</h4>
+    </div>
+    <div class="card-content">
+      <div class="relation-grid">
+        <div class="relation-item">
+          <span class="tag">🔹 相似的孤独与互补</span>
+          <p>两人在本质上很相似。爱音因留学失败渴望被认可，素世用谎言维系关系掩盖不安，根源都是内心脆弱。她们能看透彼此的脆弱并选择接纳。</p>
+        </div>
+        <div class="relation-item">
+          <span class="tag">☀️ 阳光与阴影的对比</span>
+          <p>爱音以开朗到莽撞的姿态闯入素世的计划，两人形成了"阳光与阴影"、"直球入侵与温柔陷阱"的表层冲突。</p>
+        </div>
+        <div class="relation-item">
+          <span class="tag">🚪 爱音是"破局者"</span>
+          <p>素世因沉迷过去而陷入执念，是被困在"CRYCHIC时期"的人。爱音的出现让她直面现状，只有千早爱音能创造MyGO的长崎素世。</p>
+        </div>
+        <div class="relation-item">
+          <span class="tag">🎭 "没头脑与不高兴"的模式</span>
+          <p>两人在细节上展现了奇妙的合拍。爱音凭借记忆力帮素世找到祥子，或察觉素世的自言自语。这种关系被部分粉丝形容为经典的"没头脑与不高兴"模式，充满了"拉扯感"和"性张力"。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-accent-tint">
+    <div class="card-header">
+      <span class="card-icon">💕</span>
+      <h4 class="card-title">"爱素"的意义</h4>
+    </div>
+    <p class="card-content cp-meaning-text">
+      一个怕不被需要，一个怕不被接纳。<br>
+      她们在彼此身上，找到了<strong class="text-accent">答案</strong>。
+    </p>
+  </div>
+      </article>
+
+      <!-- ============================================================ -->
+      <!-- ===== 二级页面：CP磕点 ===== -->
+      <!-- ============================================================ -->
+      <article id="page-cp" class="page" aria-labelledby="cp-title">
+        <header class="page-header">
+    <button type="button" class="back-btn" data-back>← 返回</button>
+    <h2 class="page-title" id="cp-title">💕 CP磕点</h2>
+  </header>
+
+  <div class="cp-intro">
+    <p class="cp-intro-text">
+      观点受多方影响，论据主要截取动画片段（磕爱素起点），参考文献主要列出社区见闻（包括游戏剧情、语音、二创等）。
+    </p>
+  </div>
+
+  <div class="cp-section">
+    <div class="cp-section-title">
+      <span class="cp-num">一</span>
+      <span class="cp-label">认知层次和能力对等</span>
+    </div>
+
+    <div class="cp-card">
+      <div class="cp-card-header">
+        <span class="cp-icon">🎭</span>
+        <span class="cp-card-title">高社交能力</span>
+      </div>
+      <div class="cp-card-body">
+        <p>二人都会有经营良好的浅层社交关系圈，在其中的形象是精心设计好的，引发别人称赞又会表现得谦虚——<em>"这种事没有的啦"</em>。虽然爱音有爱慕虚荣的因素，素世有迎合他人的因素，但可以体现出二人同样高的社会化程度。</p>
+        <p class="cp-quote">碧天伴走首次live上素世一人救场、诗超绊后只有爱音还能感谢观众，体现出在人多的高压场景中，二人维持场子不崩掉的体面。</p>
+        <p>爱音前期凭感知照顾灯的情绪赢得好感，素世在与睦的相处中也是照顾者的那一方，素睦闹掰后，没有人再帮睦回别人的"贵安"了。日常中也是爱素具有突出的情绪感知，以及维持社交氛围的能力。</p>
+      </div>
+    </div>
+
+    <div class="cp-card">
+      <div class="cp-card-header">
+        <span class="cp-icon">🧠</span>
+        <span class="cp-card-title">思维方式的同频</span>
+      </div>
+      <div class="cp-card-body">
+        <p>和灯对"一辈子"的执着追求，立希极力追随灯比起来，爱素的思考方式都有种<em>普通人的美感</em>（没有说不普通不好的意思（指ed））。</p>
+        <p class="cp-quote">爱音和后期真面目的素世，都是一边觉得"一辈子"很难不轻易承诺，但一边又会认真考虑可能性，投入当下的一点点努力——<em>积起来就是一辈子呢</em>。</p>
+      </div>
+    </div>
+
+    <div class="cp-card">
+      <div class="cp-card-header">
+        <span class="cp-icon">📱</span>
+        <span class="cp-card-title">兴趣方向相近</span>
+      </div>
+      <div class="cp-card-body">
+        <p>素世在Crychic是经营SNS账号，组织合照的人，而MyGO中这个位置是爱音，多少有素世还在别扭的原因，但素世还是对SNS内容了如指掌。</p>
+        <p class="cp-quote">另外在Mujica第一集中，只有素世接得上爱音的话题，可能这就是<em>潮女和宅女的涉猎广泛</em>？</p>
+      </div>
+    </div>
+
+    <div class="cp-summary">
+      <span class="cp-summary-icon">✦</span>
+      两人都倾向于关注外部世界与他人连接，同时拥有出色的认识和处理关系的社交能力。
+      <span class="cp-summary-icon">✦</span>
+    </div>
+  </div>
+
+  <div class="cp-section">
+    <div class="cp-section-title">
+      <span class="cp-num">二</span>
+      <span class="cp-label">性格特质互补——<span class="cp-sub-label">满和轻，沉和空</span></span>
+    </div>
+
+    <div class="cp-card cp-card-full">
+      <div class="cp-card-header">
+        <span class="cp-icon">🌀</span>
+        <span class="cp-card-title">从相处模式到性格特质</span>
+      </div>
+      <div class="cp-card-body">
+        <p>对爱素的公式相处模式，我读出如下<strong>三层内涵</strong>——</p>
+
+        <div class="cp-layer">
+          <span class="cp-layer-tag">第一层</span>
+          <p>爱音显眼包，素世盐傲娇。（也就是俗称的<em>没头脑和不高兴</em>）</p>
+        </div>
+
+        <div class="cp-layer">
+          <span class="cp-layer-tag">第二层</span>
+          <p>两个人的互相撒娇，建立在第一节所说"同频"和"能够读出对方的意愿"基础上。（也就是俗称的<em>假装没头脑和假装不高兴</em>）</p>
+          <p class="cp-quote">各外注重社交能力的两人，偏偏在彼此相处中不需要顾忌什么社交技巧，彼此理解和剧情羁绊让二人都知道，过分一点也不会真的被讨厌，显得这种神奇的拉扯有种耍情趣的既视感。</p>
+          <p>素世可以不讨好、放松地表达自己；爱音可以肆无忌惮地接近，甚至能够在小太阳人设之外解锁一点调皮的恶劣（"还有一张票怎么办啊←_←"）。伤害与原谅带来的心照不宣，在拉扯上再加上一层扭曲。</p>
+        </div>
+
+        <div class="cp-layer">
+          <span class="cp-layer-tag">第三层</span>
+          <p><strong>爱音追求存在感，素世追求归属感</strong>，她们互相可以满足对方深层次的渴望，这是本节的分析重点，也是为何她们对彼此有着致命的吸引力。（个人角度，仅供参考）</p>
+          <p class="cp-quote">相处模式是由性格特质决定的，在剧情芥蒂逐渐隐去之后，爱素的相处依旧会带有公式模式的影子。（说的就是"我没说不去"捏 ）</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cp-card cp-card-anon">
+      <div class="cp-card-header">
+        <span class="cp-icon">☀️</span>
+        <span class="cp-card-title">爱音的 <span class="cp-highlight-anon">"满"</span> 而 <span class="cp-highlight-anon">"轻"</span></span>
+      </div>
+      <div class="cp-card-body">
+        <p>爱音的刻板印象当然是"审美掉线练习敷衍行为不检点"啦，其中行为不检点、爱慕虚荣等要素，可以概括为<em>"寻求他人的注意"</em>；像练习敷衍、喜欢逃避的要素，我理解为<em>"在意他人的肯定"</em>。</p>
+        <p>没错，爱音的人设相当自洽，从他人的目光中获得动力，同样会因为他人的目光失去动力——时而像开屏的孔雀一样"全体目光向我看齐！看我看我就是我！"，这是<strong>"满"</strong>；时而像飘飘悠悠的风筝一样，与他人的连接就是风筝线，一边靠他人的目光确认自己的位置，一边也被他人的目光操控，这是<strong>"轻"</strong>。</p>
+        <p class="cp-quote">MyGO动画前期，爱音爱慕虚荣、练习敷衍，但后期不当主唱也愿意留在乐队，还愿意刻苦练习，爱音的核心诉求从来都没有变过，她失落离开时就道出了原因（"原来我是不被需要的啊"）——<em>爱音是渴望被需要的</em>。</p>
+      </div>
+    </div>
+
+    <div class="cp-card cp-card-soyo">
+      <div class="cp-card-header">
+        <span class="cp-icon">🌙</span>
+        <span class="cp-card-title">素世的 <span class="cp-highlight-soyo">"沉"</span> 而 <span class="cp-highlight-soyo">"空"</span></span>
+      </div>
+      <div class="cp-card-body">
+        <p>素世不得不品的的离婚阔太太感（），咳，这是篇正经分析文，这种感觉应该概括为<em>"优渥生活的贵气感"</em>和<em>"缺少陪伴的孤独感"</em>。</p>
+        <p class="cp-quote">在春日影事变后，只有两位单亲家庭的孩子一个失魂落魄，一个歇斯底里，出于家庭变故带来的心灵空缺，她们把Crychic当成了第二个家，可惜由祥子一人支撑的C团终究去似朝云无觅处，唯见月寒日暖，来煎人寿。</p>
+        <p>这种心灵空缺也是素世的底层逻辑，觉得只有满足别人的需求才不会被抛弃，习惯于迎合他人，甚至到了压抑自我的程度，这是<strong>"沉"</strong>；但假面带来的表层关系无法填补内心，不表达真实的自己也就无法得到真正的理解与依靠，这是<strong>"空"</strong>。素世别扭着难以与自己和解，就是维系社交的手段没能找到真正渴望的归宿的矛盾。</p>
+        <p>但照顾他人的温柔并不是假面，而是她本来对亲近之人的爱的表达；拥有独立想法与立场的自我也并不是洪水猛兽，而是会被爱她的人所接受的"长崎素世"的一部分。</p>
+      </div>
+    </div>
+
+    <div class="cp-card cp-card-full">
+      <div class="cp-card-header">
+        <span class="cp-icon">🤝</span>
+        <span class="cp-card-title">两人的靠近是互相选择的结果</span>
+      </div>
+      <div class="cp-card-body">
+        <p>虽然爱音品味差又显眼包，素世在拉扯之后还是会顺从满足爱音，因为在这里<em>真正的自我被接纳</em>，素世的付出也不再是社交面具的扮演，而是真心的意愿；哪怕素世表里不一还伤害过自己，爱音依然选择靠近，因为这是她亲手拉到面前的真实的素世，对这个别扭又缺爱的素世而言，"千早爱音"不可替代。</p>
+        <p class="cp-quote">任何关系的维持都是双向的，看起来是爱音单方面推进二人的关系，实则是素世的内心给爱音留好了位置，还泡好了茶等着接待她。在彼此的身边，可以因相互理解而放松，爱音享受<strong>被需要的存在感</strong>，素世享受<strong>得到陪伴的归属感</strong>。</p>
+      </div>
+    </div>
+
+    <div class="cp-card cp-card-full cp-card-final">
+      <div class="cp-card-header">
+        <span class="cp-icon">💫</span>
+        <span class="cp-card-title">彼此理解、性格互补达成的 <span class="cp-final-highlight">究极美味</span></span>
+      </div>
+      <div class="cp-card-body">
+        <p>热情的小太阳烦恼自己的光芒不被人需要，温柔的大小姐烦恼寻不到真正的归宿。爱素的相处，就像二人看清楚了图中对方真正的需求，一边维持着轻松的社交氛围，一边心照不宣地传达——</p>
+        <div class="cp-final-duo">
+          <span class="cp-final-anon">素世："你有所谓。"</span>
+          <span class="cp-final-soyo">爱音："我在这里。"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-section">
+    <div class="cp-section-title">
+      <span class="cp-num">三</span>
+      <span class="cp-label">剧情带来的关系独特性</span>
+    </div>
+
+    <div class="cp-card cp-card-full">
+      <div class="cp-card-header">
+        <span class="cp-icon">🎸</span>
+        <span class="cp-card-title">两人开启的乐队</span>
+      </div>
+      <div class="cp-card-body">
+        <p>后期的灯神在前期还是个不回素世消息、一见爱音犹豫就逃跑的孩子。让五个人聚集起来的契机还得是爱素，约定组乐队后两人反应的镜头也充分表现了当时的状态——</p>
+        <div class="cp-duo-comment">
+          <div class="cp-duo-left">
+            <span class="cp-name-tag anon-tag">爱音</span>
+            <p>"soyo桑love～"，高兴和月之森大小姐组乐队 😋</p>
+          </div>
+          <div class="cp-duo-right">
+            <span class="cp-name-tag soyo-tag">素世</span>
+            <p>玩手指ing，利用天真听话的粉毛联系上灯，想办法修复Crychic 🤔</p>
+          </div>
+        </div>
+        <p>此时的素世对爱音来说，只是一个美丽善良好相处的月之森大小姐，和班上吉祥物一样，要是能一起组乐队会很出风头。</p>
+        <p>素世在爱音说出"邀请灯组乐队之前"都在主要维护爱音的社交体验，尽管自己想找立希还是陪着爱音聊天，进入算计状态后与爱音的相处才有目的性起来，爱音其实也察觉到了素世态度的变化，只不过没有多想。</p>
+        <p class="cp-quote">值得一提的是，在喝红茶戏码前特意让乐奈出场秀了一手吉他，至此包括乐奈在内MyGO五人全部出场，爱素才开始约定组乐队——<strong>画下五个点之间的第一条边</strong>。</p>
+      </div>
+    </div>
+
+    <div class="cp-card cp-card-full">
+      <div class="cp-card-header">
+        <span class="cp-icon">🌱</span>
+        <span class="cp-card-title">最后建立的二人关系</span>
+      </div>
+      <div class="cp-card-body">
+        <p>人是一切社会关系的总和，灯成为人类的过程就是从内部世界走向外部世界，学会连接他人的过程。第九集解散，第十集诗超绊，MyGO破后而立的关键就是灯的成长，乐队四人被灯一人拉回舞台，重新聚集起来，五人才能在诗超绊中做到心意相通。</p>
+        <p>作为开启从无名乐队到"MyGO!!!!!"新时代的飞越，具有里程碑意义的一集，本来第十集就节奏飞快，但必须做一件"灯聚集五人"之外的事，就是<strong>爱素坦诚相见，建立新的关系</strong>。</p>
+        <p class="cp-quote">爱素追逐战是坦诚相见，激将封闭自我的素世去看演出；爱音拉素世上台、给素世整理头发则是冰释前嫌，破后而立了新的爱素关系——<strong>"如果没有这一幕，第十集就没有意义了"的含金量啊</strong>。</p>
+        <p>诗超绊中五人借灯之口互明心意，每个人都还想和大家在一起，每个人也都被其余人接纳和需要。而"明心意"的前提是情感基础，"心意"必须先存在才能表达，第五集爱灯彼此支撑、第六集追截立希爱希灯紧紧相连，灯素希则在Crychic就有一段美好的回忆……只有爱素，是表面关系破裂、爱音因此受伤的状态。</p>
+        <p>爱素到素世家再喝一次茶，就像走入素世的内心再一次相识，爱音也喝到了没有加糖的、真正的伯爵红茶。</p>
+        <p class="cp-quote">五人两两之间的情感连接具备，才能站上诗超绊的舞台完成向一个团体的蜕变——<strong>而爱素，就是MyGO新生前，最后的一条边</strong>。</p>
+      </div>
+    </div>
+
+    <div class="cp-card cp-card-full">
+      <div class="cp-card-header">
+        <span class="cp-icon">🏃</span>
+        <span class="cp-card-title">几次关键追逐战的成败必然性</span>
+      </div>
+      <div class="cp-card-body">
+        <p>本篇涉及的追逐有：第4集素→祥；第6集爱→希；第10集灯→爱；第10集爱→素，具有明显的"她追她逃"特征——</p>
+        <div class="cp-chase-rule">
+          <span class="cp-chase-tag 逃">逃位</span>
+          <span>无法面对关系</span>
+          <span class="cp-chase-divider">·</span>
+          <span class="cp-chase-tag 追">追位</span>
+          <span>执着维持关系</span>
+        </div>
+
+        <div class="cp-chase-block">
+          <h4 class="cp-chase-subtitle">（1）爱素作为追人位的理念对应（爱→希/素→祥）</h4>
+          <p>在爱希和素祥追逐片段发生前后，都有明显的爱音和素世的理念对照。</p>
+          <p>在爱音和灯建议把心里的想法说出来之后，立刻衔接的并不是爱音让灯素希三人坐在一起的交流的场景，而是素世追逐祥子的剧情。</p>
+          <p>素世不知道灯在羽丘，不知道祥子在羽丘，祥子不回消息，灯也不回，只要有机会素世也是追求"让我们好好谈谈"的。</p>
+          <p class="cp-quote">这样的台词映照同样发生在爱音追逐立希之前，"必须要大家一起"。</p>
+          <p>追立希前灯发现了素世的异常，爱音直到第九集被立希点破才发觉，和她理念一致甚至教她行动的素世，在目标上与她的错位。这就是素世的"迷路"了，也是灯要追回素世的意义，只要和大家站在一起，就不会背道而驰。</p>
+        </div>
+
+        <div class="cp-chase-block">
+          <h4 class="cp-chase-subtitle">（2）爱素作为被追位的距离把握（灯→爱/素→祥/爱→素）</h4>
+          <p>应该有很多人发现了吧，灯在爱希追逐战中的吊车尾体能，怎么可能追得上真心要跑的爱音。爱灯追逐中爱音只有往天台跑，才能让灯追上互诉衷肠。</p>
+          <p class="cp-quote">——这和素世在爱素追逐中的选择一样，<strong>所有追逐战最终决定成败的，只有被追者的态度</strong>。（包括爱希追逐，立希看到灯突然停下才被追上的）</p>
+          <p>与素祥追逐的脚步特写对比，素世在校门遇到爱音后，连步幅变化都没有，就这么不紧不慢地带爱音回了家，能够称之为"追逐"可能是因为口头拒绝吧。</p>
+        </div>
+
+        <div class="cp-chase-ending">
+          <p>对多数磕爱素的同好来说爱素第十集的追逐和对线都具有特别的意义，我也因此直坠爱素深渊。在素世的真我被祥子彻底否定后，的确是爱音重新把素世从封闭的内心拉了出来，第一个直接表示，接纳真正的素世不会放手。</p>
+          <p>而这样执着地维系一段关系，何尝不是素世曾经做出的选择，拒绝不了这样的爱音，就像素世终究渴望内心真正的自我被接纳。</p>
+          <p class="cp-quote">
+            <strong>幸运的是，总有人拾起勇气去维系彼此的关系，<br>
+            只需要逃避者一点点的犹豫，靠近的真心就能够建立连接。</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+      </article>
+
+      <!-- ============================================================ -->
+      <!-- ===== 二级页面：互动游戏 ===== -->
+      <!-- ============================================================ -->
+      <article id="page-game" class="page" aria-labelledby="game-title">
+        <header class="page-header">
+          <button type="button" class="back-btn" data-back>← 返回</button>
+          <h2 class="page-title" id="game-title">🎮 互动游戏</h2>
+        </header>
+
+        <section class="game-section" aria-labelledby="rhythm-title">
+          <h3 class="game-title" id="rhythm-title">🎸 合拍练习室 · <span>节奏同步</span></h3>
+          <p class="game-desc">左手按素世的黄键（稳住低音，不要崩）<br>右手按爱音的粉键（往前冲，别回头看）</p>
+          <div class="game-demo">
+            <div class="game-score"><span class="score-anon">爱音: <span id="score-anon">0</span></span><span class="score-soyo">素世: <span id="score-soyo">0</span></span></div>
+            <div class="game-buttons"><button type="button" class="game-btn anon" id="btn-anon">🎸 爱音</button><button type="button" class="game-btn soyo" id="btn-soyo">🎸 素世</button></div>
+            <div class="game-status" id="game-status" role="status" aria-live="polite">点击按钮开始练习 ♪</div>
+            <div class="game-hint">同时按下两个键（A/S） = Perfect 合拍 ✨</div>
+          </div>
+          <div class="game-reset-wrap"><button type="button" class="game-btn reset-btn" id="btn-reset">🎵 练习结束</button></div>
+        </section>
+
+        <section class="game-section game-section-alt" aria-labelledby="runner-title">
+          <h3 class="game-title" id="runner-title">🏃 爱素快跑 · <span>不要撞到队友</span></h3>
+          <p class="game-desc game-desc-sm">🎸 空格/点击跳跃 · 爱音骑着素世躲避前方队友</p>
+          <canvas id="gameCanvas" class="game-canvas" width="560" height="260" role="img" aria-label="爱素快跑游戏画布：按空格键或点击画布跳跃，躲避前方的队友">🎸 爱素快跑小游戏，请使用支持 Canvas 的浏览器。</canvas>
+          <div class="game2-controls"><button type="button" class="game-btn reset-btn" id="game2-restart">🔄 重新开始</button></div>
+          <div class="game2-score">得分: <span class="cur" id="game2-score">0</span>&nbsp;&nbsp;|&nbsp;&nbsp;最高: <span class="high" id="game2-high">0</span></div>
+        </section>
+      </article>
+
+      <!-- ============================================================ -->
+      <!-- ===== 二级页面：MyGO 大富翁 ===== -->
+      <!-- ============================================================ -->
+      <article id="page-monopoly" class="page" aria-labelledby="monopoly-title">
+        <header class="page-header">
+          <button type="button" class="back-btn" data-back>← 返回</button>
+          <h2 class="page-title" id="monopoly-title">🎲 MyGO 大富翁</h2>
+        </header>
+        <div class="monopoly-placeholder">
+          <div class="monopoly-icon-wrap" aria-hidden="true">
+            <svg class="icon monopoly-icon" aria-hidden="true" focusable="false" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <path d="M1023.950263 602.267063l-90.619612-41.262812c24.928549-213.05344-114.592914-412.284343-323.323611-461.740617L602.217326 0l-41.264275 90.568411c-213.00224-24.878811-412.233143 114.592914-461.689417 323.323612L0 421.6832l90.619611 41.262811C65.6896 675.999451 205.212526 875.230354 413.94176 924.686629l7.791177 99.263634 41.262812-90.569874c213.05344 24.930011 412.284343-114.592914 461.740617-323.322149L1024 602.267063h-0.049737zM492.046629 869.500343l85.141211-186.918034 101.374537 67.34848-28.598857-118.311498 204.760503-16.084114c-47.545783 157.71648-198.176183 263.213349-362.627657 253.915429l-0.049737 0.049737zM154.499657 492.096366l186.918034 85.141211-67.34848 101.374537 118.311498-28.597394 16.084114 204.75904C250.748343 807.227977 145.252937 656.59904 154.549394 492.147566l-0.049737-0.0512z m377.403977-337.596709l-85.141211 186.918034-101.374537-67.34848 28.597394 118.311498-204.75904 16.084114c47.545783-157.71648 198.17472-263.211886 362.626194-253.915429l0.0512-0.049737z m337.596709 377.403977l-186.918034-85.141211 67.34848-101.374537-118.311498 28.597394-16.084114-204.75904c157.71648 47.545783 263.213349 198.17472 253.915429 362.626194l0.049737 0.0512z m48.550766 51.716389l-53.375269-9.397394L512 512.049737l68.252526 97.50528-139.872549 308.547292 9.397394-53.376732 62.172892-352.67584-97.50528 68.253989-257.281463-116.604343-51.317029-23.269669 53.378195 9.398857L511.899063 512l-68.252526-97.50528 139.874012-308.545829-9.398858 53.375269L511.950263 512l97.503817-68.253989 308.547291 139.874012h0.049738z" fill="#3388bb"></path>
+  </svg>
+          </div>
+          <h3 class="monopoly-title">✨ 敬请期待 ✨</h3>
+          <p class="monopoly-desc">
+            五名内心带着伤痕的少女，在迷途的十字路口因音乐相遇，却因各自的执念再度交错。你将化身她们中的一员，在这张名为“青春”的棋盘上掷下命运的骰子。每一步，都可能触发与伙伴的激烈碰撞、揭开深藏心底的旧伤，或是在迷茫中拾获一丝微光。拼凑“迷子”们破碎的羁绊，在一次次跌倒与前行中，寻找那场属于MyGO的、即使迷茫也要继续演奏的春日影。<br>
+            最终的终点不是财富，而是重拾一起迷失的勇气。
+          </p>
+          <div class="monopoly-notice">🛠️ 开发中 · 预计 2027 年春季上线</div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ===== 页脚免责声明 ===== -->
+    <footer class="footer">
+      <p>免责声明：本站为《BanG Dream! It's MyGO!!!!!》非官方同人爱好者网站，仅供交流与展示，不以任何形式用于商业目的。所有文本素材整理自网络公开资料，图片素材来源于网络公开渠道及画师公开发布的作品。本站不拥有任何素材的版权，版权归原作者及©BanG Dream! Project所有。如您认为本站内容侵犯了您的合法权益，请联系：2489617989@qq.com（或B站/小红书），我们将在核实后第一时间移除相关内容。用户通过本站链接访问第三方平台的行为，与本站无关。</p>
+    </footer>
+  </div><!-- /app -->
+
+  <!-- ===== 覆盖层：樱花与点击粒子 ===== -->
+  <div class="sakura-container" id="sakura-container" aria-hidden="true"></div>
+  <div class="particle-container" id="particle-container" aria-hidden="true"></div>
+</body>
+</html>

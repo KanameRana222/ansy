@@ -1,0 +1,177 @@
+/* ============================================================
+   base.css — 重置、基础排版与无障碍
+   ============================================================ */
+
+/* ===== 全局重置 ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+.page {
+  -webkit-overflow-scrolling: touch;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
+  background-image:
+    radial-gradient(1200px 620px at 8% -10%, rgba(255, 136, 153, 0.07), transparent 62%),
+    radial-gradient(1000px 560px at 100% 0%, rgba(255, 221, 136, 0.09), transparent 60%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 表单控件与按钮使用同一套中文字体，避免各平台默认字体割裂 */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg,
+canvas {
+  -webkit-user-drag: none;
+}
+
+/* 中文段落避免出现孤字，标题避免不均衡的换行 */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* ===== 文本选中与滚动条 ===== */
+::selection {
+  background: rgba(255, 136, 153, 0.26);
+  color: var(--text-dark);
+}
+
+@supports (scrollbar-width: thin) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 136, 153, 0.4) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgba(255, 136, 153, 0.5), rgba(255, 221, 136, 0.62));
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+
+/* ===== 键盘焦点样式 ===== */
+:where(a, button, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ===== 跳转到主内容（仅在键盘聚焦时出现） ===== */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: calc(var(--z-toast) + 1);
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--text-dark);
+  box-shadow: 0 10px 28px var(--black-15);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+/* 鼠标用户不需要交互区域出现“文本光标” */
+.module-card,
+.hero-live2d {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== 无脚本提示 ===== */
+.noscript-tip {
+  position: relative;
+  z-index: var(--z-toast);
+  max-width: 720px;
+  margin: 16px auto;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ===== 减少动效偏好 ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .page {
+    animation: none !important;
+  }
+}
